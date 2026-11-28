@@ -75,7 +75,10 @@ function sacuvaj() {
 
 function prikaziIgrace() {
   listaIgraca.innerHTML = "";
-  for (const igrac of igraci) {
+  const poredak = igraci.slice().sort(function (a, b) {
+    return b.bodovi - a.bodovi;
+  });
+  for (const igrac of poredak) {
     const stavka = document.createElement("li");
     stavka.textContent = igrac.ime + " - " + igrac.bodovi;
     stavka.addEventListener("click", function () {
@@ -87,6 +90,22 @@ function prikaziIgrace() {
             prikaziIgrace();
         }
     });
+    const dugmeZamrzni = document.createElement("button");
+    dugmeZamrzni.className = "malo-dugme";
+    if (igrac.zamrznut) {
+        dugmeZamrzni.textContent = "Odmrzni";
+        stavka.style.opacity = 0.4;
+    } else {
+        dugmeZamrzni.textContent = "Zamrzni";
+    }
+
+    dugmeZamrzni.addEventListener("click", function (dogadjaj) {
+        dogadjaj.stopPropagation();
+        igrac.zamrznut = !igrac.zamrznut;
+        sacuvaj();
+        prikaziIgrace();
+    });
+    stavka.appendChild(dugmeZamrzni);
     listaIgraca.appendChild(stavka);
   }
 
@@ -96,10 +115,16 @@ function prikaziIgrace() {
   bezIslednika.textContent = "Bez islednika";
   izborIslednika.appendChild(bezIslednika);
   for (let i = 0; i < igraci.length; i++) {
+    if (igraci[i].zamrznut) {
+        continue;
+    }
     const opcija = document.createElement("option");
     opcija.value = i;
     opcija.textContent = igraci[i].ime;
     izborIslednika.appendChild(opcija);
+  }
+  if (islednik !== -1 && igraci[islednik].zamrznut) {
+    islednik = -1;
   }
   izborIslednika.value = islednik;
 }
@@ -239,12 +264,12 @@ izborIslednika.addEventListener("change", function () {
 dugmePocni.addEventListener("click", function () {
   ucesnici = [];
   for (let i = 0; i < igraci.length; i++) {
-    if (i !== islednik) {
+    if (i !== islednik && !igraci[i].zamrznut) {
       ucesnici.push(i);
     }
   }
   if (ucesnici.length < 3) {
-    alert("Potrebna su najmanje tri igrača, bez islednika.");
+    alert("Potrebna su najmanje tri prisutna igrača, bez islednika.");
     return;
   }
   par = parovi[Math.floor(Math.random() * parovi.length)];
