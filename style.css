@@ -1,0 +1,72 @@
+body {
+    padding: 24px;
+    background-color: #15161e;
+    color: #f1f1f1;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 25vh;
+    font-size: 48px;
+    color: #ff4757;
+}
+
+
+p {
+    font-size: 20px;
+    color: #a4a6b3;
+}
+
+button {
+    margin-top: 24px;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ff4757;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+section {
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+input, select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 2px solid #3a3c4a;
+    border-radius: 12px;
+    background-color: #1f2029;
+    color: #f1f1f1;
+    font-size: 20px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: #1f2029;
+    font-size: 20px;
+}
+
+#dugmad-za-glas button {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+label {
+    display: block;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    color: #a4a6b3;
+}

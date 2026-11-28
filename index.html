@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imposter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="pocetni">
+    <h1>Imposter</h1>
+    <p>Ko laže?</p>
+    <button id="nova-igra">Nova igra</button>
+  </section>
+
+  <section id="igraci" hidden>
+    <h2>Igrači</h2>
+    <input id="ime-igraca" placeholder="Ime igrača">
+    <button id="dodaj">Dodaj</button>
+    <ul id="lista-igraca"></ul>
+    <label for="izbor-islednika">Islednik</label>
+    <select id="izbor-islednika"></select>
+    <button id="pocni">Počni rundu</button>
+    <button id="nazad">Nazad</button>
+    <button id="ponisti-bodove">Poništi bodove</button>
+  </section>
+
+  <section id="predaja" hidden>
+    <p>Telefon uzima</p>
+    <h2 id="ime-na-redu"></h2>
+    <button id="prikazi">Prikaži</button>
+  </section>
+
+  <section id="tajna" hidden>
+    <p>Pravo pitanje</p>
+    <h2 id="tajna-pravo"></h2>
+    <p>Imposterovo pitanje</p>
+    <h2 id="tajna-imposterovo"></h2>
+    <p>Imposter je</p>
+    <h2 id="tajna-imposter"></h2>
+    <p>Ovu rundu radiš za</p>
+    <h2 id="tajna-strana"></h2>
+    <button id="tajna-dalje">Sakrij i predaj dalje</button>
+  </section>
+
+  <section id="pitanje" hidden>
+    <p>Tvoje pitanje</p>
+    <h2 id="tekst-pitanja"></h2>
+    <input id="odgovor" placeholder="Tvoj odgovor">
+    <button id="predaj-dalje">Sakrij i predaj dalje</button>
+  </section>
+
+  <section id="otkrivanje" hidden>
+    <p>Pitanje je bilo</p>
+    <h2 id="pravo-pitanje"></h2>
+    <ul id="lista-odgovora"></ul>
+    <p id="uputstvo"></p>
+    <button id="na-glasanje">Glasanje</button>
+  </section>
+
+  <section id="glasanje" hidden>
+    <h2>Ko je imposter?</h2>
+    <p>Dogovorite se i izaberite jedno ime.</p>
+    <div id="dugmad-za-glas"></div>
+  </section>
+
+  <section id="rezultat" hidden>
+    <h2 id="ishod"></h2>
+    <p id="otkriven-imposter"></p>
+    <p id="pitanje-impostera"></p>
+    <p id="otkrivena-strana"></p>
+    <h3>Tabela</h3>
+    <ul id="tabela"></ul>
+    <button id="nova-runda">Nova runda</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
