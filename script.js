@@ -45,12 +45,31 @@ const tabela = document.getElementById("tabela");
 const dugmeNovaRunda = document.getElementById("nova-runda");
 const dugmePonistiBodove = document.getElementById("ponisti-bodove");
 
-// Probni parovi pitanja (prave dodajemo kasnije)
-const parovi = [
-  { pitanje: "Koliko sati dnevno spavaš?", imposterPitanje: "Koliko sati dnevno provodiš na telefonu?" },
-  { pitanje: "Koja ti je omiljena hrana?", imposterPitanje: "Koju hranu ne podnosiš?" },
-  { pitanje: "U koji grad želiš da otputuješ?", imposterPitanje: "U koji grad nikad ne želiš da odeš?" }
-];
+// Pitanja iz fajla pitanja.js
+function pomeri(tekst, korak) {
+    let rezultat = "";
+    for (const znak of tekst) {
+        rezultat = rezultat + String.fromCodePoint(znak.codePointAt(0) + korak);
+    }
+    return rezultat;
+}
+
+const parovi = [];
+let trenutnaKategorija = "";
+for (const red of pomeri(SIFROVANA_PITANJA, -1).split("\n")) {
+    if (red.trim().startsWith("#")) {
+        trenutnaKategorija = red.trim().slice(1).trim();
+        continue;
+    }
+    const delovi = red.split("|");
+    if (delovi.length === 2) {
+        parovi.push({
+            kategorija: trenutnaKategorija,
+            pitanje: delovi[0].trim(),
+            imposterPitanje: delovi[1].trim()
+        });
+    }
+}
 
 // Stanje igre
 const igraci = JSON.parse(localStorage.getItem("igraci")) || [];
